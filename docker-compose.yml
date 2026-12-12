@@ -1,0 +1,150 @@
+services:
+  shard-0:
+    image: postgres:16-alpine
+    container_name: shard-0
+    hostname: shard-0
+    cpus: "1.0"
+    mem_limit: 1g
+    cap_add:
+      - NET_ADMIN
+    environment:
+      POSTGRES_DB: bank_shard_0
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_password
+      TZ: Asia/Ho_Chi_Minh
+    command: >
+      postgres
+      -c max_connections=600
+      -c max_prepared_transactions=600
+      -c shared_buffers=256MB
+      -c synchronous_commit=on
+      -c fsync=on
+      -c deadlock_timeout=1s
+      -c lock_timeout=3s
+      -c wal_level=replica
+    ports:
+      - "5430:5432"
+    volumes:
+      - shard0_data:/var/lib/postgresql/data
+    networks:
+      - lab_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_user -d bank_shard_0"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  shard-1:
+    image: postgres:16-alpine
+    container_name: shard-1
+    hostname: shard-1
+    cpus: "1.0"
+    mem_limit: 1g
+    cap_add:
+      - NET_ADMIN
+    environment:
+      POSTGRES_DB: bank_shard_1
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_password
+      TZ: Asia/Ho_Chi_Minh
+    command: >
+      postgres
+      -c max_connections=600
+      -c max_prepared_transactions=600
+      -c shared_buffers=256MB
+      -c synchronous_commit=on
+      -c fsync=on
+      -c deadlock_timeout=1s
+      -c lock_timeout=3s
+      -c wal_level=replica
+    ports:
+      - "5431:5432"
+    volumes:
+      - shard1_data:/var/lib/postgresql/data
+    networks:
+      - lab_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_user -d bank_shard_1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  shard-2:
+    image: postgres:16-alpine
+    container_name: shard-2
+    hostname: shard-2
+    cpus: "1.0"
+    mem_limit: 1g
+    cap_add:
+      - NET_ADMIN
+    environment:
+      POSTGRES_DB: bank_shard_2
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_password
+      TZ: Asia/Ho_Chi_Minh
+    command: >
+      postgres
+      -c max_connections=600
+      -c max_prepared_transactions=600
+      -c shared_buffers=256MB
+      -c synchronous_commit=on
+      -c fsync=on
+      -c deadlock_timeout=1s
+      -c lock_timeout=3s
+      -c wal_level=replica
+    ports:
+      - "5432:5432"
+    volumes:
+      - shard2_data:/var/lib/postgresql/data
+    networks:
+      - lab_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_user -d bank_shard_2"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  shard-3:
+    image: postgres:16-alpine
+    container_name: shard-3
+    hostname: shard-3
+    cpus: "1.0"
+    mem_limit: 1g
+    cap_add:
+      - NET_ADMIN
+    environment:
+      POSTGRES_DB: bank_shard_3
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_password
+      TZ: Asia/Ho_Chi_Minh
+    command: >
+      postgres
+      -c max_connections=600
+      -c max_prepared_transactions=600
+      -c shared_buffers=256MB
+      -c synchronous_commit=on
+      -c fsync=on
+      -c deadlock_timeout=1s
+      -c lock_timeout=3s
+      -c wal_level=replica
+    ports:
+      - "5433:5432"
+    volumes:
+      - shard3_data:/var/lib/postgresql/data
+    networks:
+      - lab_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_user -d bank_shard_3"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  shard0_data:
+  shard1_data:
+  shard2_data:
+  shard3_data:
+
+networks:
+  lab_net:
+    driver: bridge
