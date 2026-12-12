@@ -1,0 +1,27 @@
+{
+  "config": {
+    "concurrency": 256,
+    "processes": 12,
+    "strategy": "2PC",
+    "cross_shard_ratio_target": 0.5,
+    "hot_ratio": 0.2,
+    "hot_accounts": 5,
+    "warmup_s": 30,
+    "duration_s": 120,
+    "seed": 1
+  },
+  "metrics": {
+    "tps": 593.0,
+    "completed_tx": 71161,
+    "total_tx": 71271,
+    "aborted_tx": 110,
+    "compensated_tx": 0,
+    "retried_tx": 0,
+    "actual_cross_shard_pct": 50.0,
+    "completion_rate_pct": 99.85,
+    "abort_or_compensated_pct": 0.15,
+    "p50_ms": 86.2,
+    "p95_ms": 2081.2,
+    "p99_ms": 6920.5
+  }
+}
